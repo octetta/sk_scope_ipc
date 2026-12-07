@@ -1,3 +1,4 @@
 scope_test
+scope_ipc_fork_test
 *.o
 *.out

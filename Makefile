@@ -4,11 +4,15 @@ LDFLAGS ?= -lm -lpthread
 
 .PHONY: test clean
 
-test: scope_test
+test: scope_test scope_ipc_fork_test
 	./scope_test
+	./scope_ipc_fork_test
 
 scope_test: examples/scope_test.c sk_scope_ipc.h
 	$(CC) $(CFLAGS) -I. examples/scope_test.c -o scope_test $(LDFLAGS)
 
+scope_ipc_fork_test: tests/scope_ipc_fork_test.c sk_scope_ipc.h
+	$(CC) $(CFLAGS) -I. tests/scope_ipc_fork_test.c -o scope_ipc_fork_test $(LDFLAGS)
+
 clean:
-	rm -f scope_test *.o *.out
+	rm -f scope_test scope_ipc_fork_test *.o *.out
